@@ -1,11 +1,47 @@
-# Окружение
-.venv/
-.idea/
-.logs/
-logs/
-# Кэши Python
+# Кэш Python и скомпилированные файлы
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# Локальные настройки (появятся на следующем занятии)
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Линтеры, форматтеры и тайпчекеры
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+
+# Тесты и покрытие кода
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Сборка пакетов и дистрибутивы
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Секреты и локальные переменные окружения
 .env
+.env.local
+.env.*.local
+
+# Настройки IDE и редакторов
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Системные файлы ОС
+.DS_Store
+Thumbs.db
