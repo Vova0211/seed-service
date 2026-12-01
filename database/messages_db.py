@@ -14,7 +14,10 @@ class MessagesDB:
         # self.create_table()
 
     def __enter__(self):
-        self._conn = psycopg.connect(self.url)
+        self._conn = psycopg.connect(
+            self.url,
+            connect_timeout=2
+        )
         return self._conn
 
     def __exit__(self, exc_type, exc_val, exc_tb):
@@ -31,6 +34,20 @@ class MessagesDB:
 
         sql = SQL(data)
         return sql
+
+
+    def check_conn(self):
+        try:
+            with psycopg.connect(
+                self.url,
+                connect_timeout=2,
+                options="-c statement_timeout=1000"
+            ) as conn:
+                conn.execute("SELECT 1")
+            return { 'ok': True, 'error': None }
+        
+        except psycopg.Error as err:
+            return { 'ok': False, 'error': err }
 
 
     def fetch_all(self, sql: SQL):

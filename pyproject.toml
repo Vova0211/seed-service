@@ -4,8 +4,11 @@ version = "1.1.1"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi",
+    "fastapi-redis-sdk>=0.9.1",
+    "prometheus-client>=0.26.0",
     "psycopg[binary]>=3.3.6",
     "pydantic-settings>=2.15.0",
+    "structlog>=26.1.0",
     "uvicorn",
 ]
 
