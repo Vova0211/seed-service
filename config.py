@@ -1,7 +1,8 @@
-import structlog
-from psycopg import Error
 from time import sleep
+
+import structlog
 from prometheus_client import Counter, Histogram
+from psycopg import Error
 from pydantic import BaseModel
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from structlog.processors import JSONRenderer, TimeStamper, add_log_level

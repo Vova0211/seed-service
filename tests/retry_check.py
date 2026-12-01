@@ -1,4 +1,5 @@
 from psycopg import Error
+
 from config import call_with_retry
 
 calls = {"n": 0}

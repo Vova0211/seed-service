@@ -1,13 +1,12 @@
 from time import perf_counter
-from fastapi import FastAPI, Request, Response, HTTPException
+
+from fastapi import FastAPI, HTTPException, Request, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from redis_fastapi import AsyncRedisDep, FastAPIRedis
 
 from config import LATENCY, REQUESTS, AlertmanagerWebHook, logger, settings
 from database.messages_db import MessagesDB
 from database.utils import Message
-
-
 
 app = FastAPI()
 FastAPIRedis(app).lifespan()
